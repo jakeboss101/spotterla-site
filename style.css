@@ -427,7 +427,6 @@ main footer a { color: var(--muted); margin-right: 16px; }
 .info-card { border-left: 4px solid var(--accent); }
 .info-card p + p, .cta-card p + p { margin-top: 10px; }
 .info-card strong { color: var(--text); }
-.info-card .source { font-size: 14px; }
 
 .camera-map {
     height: 460px;
@@ -875,10 +874,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 }
 
 .content-sections { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-.notice-card { margin: 72px 0 0; }
-.notice-card h2, .goal-card h2 { margin: 0 0 12px; font-size: 24px; }
-.notice-card p + p { margin-top: 10px; }
-.notice-card .source { font-size: 14px; }
+.goal-card h2 { margin: 0 0 12px; font-size: 24px; }
 .goal-card { margin: 0; }
 .goal-card p { color: var(--muted); }
 .content-sections .section { padding-right: 0; padding-left: 0; }
@@ -908,7 +904,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
     .map-panel { flex: 0 0 auto; height: 54vh; min-height: 380px; }
     .camera-panel { flex: 0 0 auto; height: 54vh; min-height: 380px; padding: 14px; }
     .camera-list { max-height: none; flex: 1 1 0; }
-    .notice-card { margin-top: 48px; }
     .content-sections { padding: 0 20px; }
     .content-sections .section { padding-top: 56px; }
 }
