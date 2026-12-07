@@ -354,7 +354,7 @@ main footer a { color: var(--muted); margin-right: 16px; }
     font-family: "Caveat", "Bradley Hand", cursive;
     font-weight: 600;
     font-size: 24px;
-    color: var(--accent-text);
+    color: var(--text);
 }
 
 /* FAQ */
