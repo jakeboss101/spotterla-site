@@ -24,22 +24,6 @@ ROW = re.compile(
     r'latitude: (?P<lat>-?[\d.]+), longitude: (?P<lon>-?[\d.]+)\)'
 )
 
-# Plain-English labels for LADOT's status values.
-STATUS = {
-    "Warning Live": ("live", "Live"),
-    "Under Construction": ("construction", "Under construction"),
-    "Planned": ("planned", "Planned"),
-}
-
-
-def status_info(raw):
-    if raw in STATUS:
-        return STATUS[raw]
-    if "live" in raw.lower():
-        return ("live", raw)
-    return ("planned", raw)
-
-
 def segment(camera):
     return " to ".join(part for part in (camera["from"], camera["to"]) if part)
 
@@ -70,10 +54,7 @@ def main():
 
     rows = []
     map_data = []
-    counts = {"live": 0, "construction": 0, "planned": 0}
     for c in cameras:
-        kind, label = status_info(c["status"])
-        counts[kind] = counts.get(kind, 0) + 1
         lat, lon = float(c["lat"]), float(c["lon"])
         camera_id = c["id"]
         name = html.escape(c["street"])
@@ -95,10 +76,10 @@ def main():
         )
         rows.append(
             f'\n            <li class="camera-row" data-camera-id="{html.escape(camera_id, quote=True)}" '
-            f'data-status="{kind}" data-search="{search}">'
+            f'data-search="{search}">'
             f'<button class="camera-select" type="button" data-camera-id="{html.escape(camera_id, quote=True)}">'
             f'<strong>{name}</strong><span>between {between}</span>'
-            f'<span class="camera-row-meta"><span class="badge {kind}">{html.escape(label)}</span>'
+            f'<span class="camera-row-meta">'
             f'{limit_markup}</span>'
             f'</button><button class="share-button" type="button" data-camera-id="{html.escape(camera_id, quote=True)}" '
             f'aria-label="Share {name} camera location">Share</button></li>'
@@ -108,8 +89,6 @@ def main():
             "street": c["street"],
             "fromStreet": c["from"],
             "toStreet": c["to"],
-            "status": kind,
-            "statusLabel": label,
             "speedLimit": limit,
             "lat": lat,
             "lon": lon,
@@ -118,14 +97,13 @@ def main():
 
     page = PAGE.read_text()
     page = replace_between(page, "CAMERAS", "".join(rows) + "\n            ")
-    page = replace_between(page, "LIVE", str(counts["live"]))
-    page = replace_between(page, "COMING_SOON", str(counts["construction"] + counts["planned"]))
+    page = replace_between(page, "COUNT", str(len(cameras)))
     PAGE.write_text(page)
 
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(map_data, separators=(",", ":")) + "\n")
     print(
-        f"Wrote {len(cameras)} cameras ({counts}) to {PAGE.name} "
+        f"Wrote {len(cameras)} cameras to {PAGE.name} "
         f"and {DATA.relative_to(SITE)}"
     )
 

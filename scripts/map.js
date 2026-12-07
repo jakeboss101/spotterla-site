@@ -9,12 +9,10 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
     const resultSummary = document.getElementById("result-summary");
     const copyStatus = document.getElementById("copy-status");
     const nearMeButton = document.getElementById("near-me");
-    const filterButtons = [...document.querySelectorAll("[data-filter]")];
 
     let cameras = [];
     let map;
     let selectedId = null;
-    let activeFilter = "all";
     let nearMePosition = null;
     const cameraByAnnotation = new WeakMap();
 
@@ -24,7 +22,6 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
         const row = document.createElement("li");
         row.className = "camera-row";
         row.dataset.cameraId = camera.id;
-        row.dataset.status = camera.status;
         row.dataset.search = [camera.street, camera.fromStreet, camera.toStreet]
             .join(" ").toLocaleLowerCase();
 
@@ -41,11 +38,6 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
         between.textContent = streets.length ? `between ${streets.join(" and ")}` : "";
         const meta = document.createElement("span");
         meta.className = "camera-row-meta";
-
-        const badge = document.createElement("span");
-        badge.className = `badge ${camera.status}`;
-        badge.textContent = camera.statusLabel;
-        meta.append(badge);
 
         if (camera.speedLimit !== null && camera.speedLimit !== undefined) {
             const limit = document.createElement("span");
@@ -131,11 +123,8 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
         for (const camera of ordered) {
             const row = list.querySelector(`[data-camera-id="${CSS.escape(camera.id)}"].camera-row`);
             if (!row) continue;
-            const matchesFilter = activeFilter === "all"
-                || (activeFilter === "live" && camera.status === "live")
-                || (activeFilter === "coming" && camera.status !== "live");
             const matchesSearch = !query || row.dataset.search.includes(query);
-            row.hidden = !(matchesFilter && matchesSearch);
+            row.hidden = !matchesSearch;
             if (!row.hidden) visibleCount += 1;
             list.append(row);
         }
@@ -273,7 +262,7 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
             applyColorScheme();
             darkMode.addEventListener("change", applyColorScheme);
 
-            // Same pins as the iPhone app: a white camera in a red (live) or gray marker,
+            // Same pins as the iPhone app: a white camera in a red marker,
             // with just the speed limit underneath.
             const cameraGlyph = {
                 1: "/images/camera-glyph.png?v=2",
@@ -283,7 +272,7 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
             const annotations = cameras.map((camera) => {
                 const hasLimit = camera.speedLimit !== null && camera.speedLimit !== undefined;
                 const options = {
-                    color: camera.status === "live" ? "#e3262f" : "#8e8e93",
+                    color: "#e3262f",
                     glyphImage: cameraGlyph,
                     title: hasLimit ? `${camera.speedLimit} mph` : "",
                     titleVisibility: mapkit.FeatureVisibility.Visible,
@@ -353,13 +342,7 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
             updateSelectedRow();
             return;
         }
-        activeFilter = "all";
         searchInput.value = "";
-        for (const button of filterButtons) {
-            const active = button.dataset.filter === "all";
-            button.classList.toggle("active", active);
-            button.setAttribute("aria-pressed", String(active));
-        }
         applyFilters();
         selectCamera(cameraId, false);
     }
@@ -377,17 +360,6 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
     });
 
     searchInput.addEventListener("input", applyFilters);
-    for (const button of filterButtons) {
-        button.addEventListener("click", () => {
-            activeFilter = button.dataset.filter;
-            for (const filterButton of filterButtons) {
-                const active = filterButton === button;
-                filterButton.classList.toggle("active", active);
-                filterButton.setAttribute("aria-pressed", String(active));
-            }
-            applyFilters();
-        });
-    }
 
     nearMeButton.addEventListener("click", () => {
         if (nearMePosition) {
@@ -443,17 +415,12 @@ const MAPKIT_TOKEN = "eyJraWQiOiI0WkJTTjRWSEZLIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNT
                 id: escapeText(camera.id),
                 street: escapeText(camera.street),
                 fromStreet: escapeText(camera.fromStreet),
-                toStreet: escapeText(camera.toStreet),
-                statusLabel: escapeText(camera.statusLabel)
+                toStreet: escapeText(camera.toStreet)
             }));
 
             list.replaceChildren(...cameras.map(createCameraRow));
-            const liveCount = cameras.filter((camera) => camera.status === "live").length;
-            const comingCount = cameras.length - liveCount;
-            const liveNumber = document.querySelector("[data-count='live']");
-            const comingNumber = document.querySelector("[data-count='coming']");
-            if (liveNumber) liveNumber.textContent = `${liveCount} cameras live now`;
-            if (comingNumber) comingNumber.textContent = `${comingCount} coming soon`;
+            const totalNumber = document.querySelector("[data-count='total']");
+            if (totalNumber) totalNumber.textContent = `${cameras.length} LA speed cameras`;
             showNewLocations();
             updateDistances();
             applyFilters();
