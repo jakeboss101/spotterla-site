@@ -612,7 +612,7 @@ main footer a { color: var(--muted); margin-right: 16px; }
 .store-badge { display: inline-flex; }
 .store-badge img { display: block; height: 48px; width: auto; }
 
-/* Android test sign-up: opens an email to support. */
+/* Google Play button. */
 /* Styled like Apple's badge next to it: black, thin grey border, small line over a big name. */
 a.store-button.play-store {
     gap: 9px;
