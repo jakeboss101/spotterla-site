@@ -614,7 +614,8 @@ main footer a { color: var(--muted); margin-right: 16px; }
 
 /* Google's official Play badge, shown unchanged. Its PNG includes clear space around the badge,
    so it's drawn larger and pulled in by that space so the visible badge matches the App Store badge's 48px. */
-.store-badge.play-badge img { height: 71.4px; margin: -11.7px; }
+.store-badge.play-badge { width: 161px; height: 48px; overflow: hidden; flex-shrink: 0; }
+.store-badge.play-badge img { height: 71.4px; width: auto; max-width: none; margin: -11.7px; }
 .site-footer .credit { font-size: 12px; opacity: 0.7; }
 
 /* Android test popup */
