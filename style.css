@@ -612,26 +612,9 @@ main footer a { color: var(--muted); margin-right: 16px; }
 .store-badge { display: inline-flex; }
 .store-badge img { display: block; height: 48px; width: auto; }
 
-/* Google Play button. */
-/* Styled like Apple's badge next to it: black, thin grey border, small line over a big name. */
-a.store-button.play-store {
-    gap: 9px;
-    min-height: 48px;
-    padding: 5px 14px 5px 11px;
-    border: 1px solid #a6a6a6;
-    border-radius: 9px;
-    background: #000;
-    color: #fff;
-    opacity: 1;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 21px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1;
-}
-a.store-button.play-store small { margin-bottom: 1px; font-size: 10.5px; font-weight: 400; letter-spacing: 0; opacity: 1; }
-.android-head { display: block; height: 22px; width: auto; }
+/* Google's official Play badge, shown unchanged. Its PNG includes clear space around the badge,
+   so it's drawn larger and pulled in by that space so the visible badge matches the App Store badge's 48px. */
+.store-badge.play-badge img { height: 71.4px; margin: -11.7px; }
 .site-footer .credit { font-size: 12px; opacity: 0.7; }
 
 /* Android test popup */
