@@ -1,5 +1,5 @@
 :root {
-    color-scheme: light dark;
+    color-scheme: dark;
     /* Apple's system orange, matching the app. Orange is too light for text on white,
        so text uses the darker --accent-text. */
     --accent: #ff9500;
@@ -13,16 +13,15 @@
     --border: rgba(0, 0, 0, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text: #f2f2f7;
-        --muted: #a1a1a6;
-        --bg: #0b0b0d;
-        --card: #1c1c1e;
-        --border: rgba(255, 255, 255, 0.1);
-        --accent: #ff9f0a;
-        --accent-text: #ff9f0a;
-    }
+/* The site is always dark, like the app. */
+:root {
+    --text: #f2f2f7;
+    --muted: #a1a1a6;
+    --bg: #0b0b0d;
+    --card: #1c1c1e;
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #ff9f0a;
+    --accent-text: #ff9f0a;
 }
 
 * { box-sizing: border-box; }
@@ -539,7 +538,7 @@ main footer a { color: var(--muted); margin-right: 16px; }
     margin: 0 auto;
     padding: 2px 24px 18px;
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(340px, 0.8fr); /* same columns as the map and camera list */
+    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.8fr) auto; /* copy, price, alert demo */
     align-items: center;
     gap: 16px;
 }
@@ -883,12 +882,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .content-sections .section { padding-right: 0; padding-left: 0; }
 .content-sections .step-number { color: #1c1c1e; }
 
-@media (prefers-color-scheme: dark) {
-    .camera-map { background: #252528; }
-    .map-message { color: #f2f2f7; }
-    .store-button { background: #343437; }
-    .store-button.play-store { background: #48484a; }
-}
+.camera-map { background: #252528; }
+.map-message { color: #f2f2f7; }
+.store-button { background: #343437; }
+.store-button.play-store { background: #48484a; }
 
 @media (max-width: 820px) {
     .site-hero { min-height: 0; padding: 0 20px 24px; text-align: left; grid-template-columns: 1fr; gap: 24px; }
@@ -923,3 +920,637 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
     .near-me-button { padding: 6px 9px; }
     .content-sections { padding: 0 16px; }
 }
+
+/* ---------- Alert demo (home page) ---------- */
+
+.demo {
+    max-width: 1100px;
+    margin: 8px auto 40px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    align-items: center;
+}
+.demo-phone {
+    width: 330px;
+    padding: 10px;
+    border-radius: 48px;
+    background: #1a1a1c;
+    box-shadow: 0 0 0 2px #3a3a3c, 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+.demo-screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 38px;
+    aspect-ratio: 603 / 1311;
+    background: #000;
+}
+.demo-map { display: block; width: 100%; height: 100%; }
+.demo-status {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px 0 30px;
+    color: #fff;
+    font: 600 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+.demo-island { width: 76px; height: 22px; border-radius: 999px; background: #000; box-shadow: 0 0 0 1px #111; }
+.demo-icons { font-size: 9px; letter-spacing: 1px; display: flex; align-items: center; gap: 4px; }
+.demo-icons i { width: 20px; height: 10px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.6); background: linear-gradient(90deg, #fff 70%, transparent 70%); background-clip: content-box; padding: 1px; }
+.demo-dot {
+    position: absolute;
+    left: 36.2%;
+    top: 106%;
+    width: 15px; height: 15px;
+    margin: -7.5px 0 0 -7.5px;
+    border-radius: 50%;
+    background: #f0954a;
+    border: 3px solid #c9c9ce;
+    box-sizing: border-box;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    will-change: top;
+}
+.demo-banner {
+    position: absolute;
+    top: 7%; left: 8px; right: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 10px;
+    border-radius: 20px;
+    background: rgba(44, 44, 48, 0.96);
+    will-change: transform, opacity;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transform: translateY(-140%);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1), opacity 0.25s;
+}
+.demo-banner.show { transform: none; opacity: 1; }
+.demo-banner img { border-radius: 9px; flex-shrink: 0; }
+.demo-banner div { min-width: 0; }
+.demo-banner p { margin: 0; font-size: 10.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-banner-title { display: flex; justify-content: space-between; gap: 4px; letter-spacing: -0.01em; }
+.demo-banner-title strong { overflow: hidden; text-overflow: ellipsis; }
+.demo-banner-title span { opacity: 0.6; font-weight: 400; flex-shrink: 0; }
+.demo-copy h2 { margin: 0 0 16px; font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.02em; }
+.demo-points { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 17px; line-height: 1.4; }
+.demo-points li { padding-left: 22px; position: relative; }
+.demo-points li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.demo-sound {
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+}
+.demo-sound[aria-pressed="true"] { background: var(--accent); color: #000; }
+
+/* Reviews */
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.review { margin: 0; padding: 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); }
+.review .stars { margin: 0 0 8px; color: var(--accent); letter-spacing: 2px; }
+.review h3 { margin: 0 0 8px; font-size: 17px; }
+.review blockquote { margin: 0 0 12px; line-height: 1.45; }
+.review figcaption { color: var(--muted); font-size: 14px; }
+
+/* Bottom download buttons */
+.bottom-cta { text-align: center; }
+.bottom-cta h2 { margin-bottom: 18px; }
+.bottom-cta .cta-row { justify-content: center; gap: 10px; }
+.bottom-cta .cta-note { margin-top: 12px; color: var(--muted); }
+
+@media (max-width: 820px) {
+    .demo { grid-template-columns: 1fr; justify-items: center; gap: 28px; text-align: left; }
+    .demo-phone { width: min(330px, 88vw); }
+    .review-grid { grid-template-columns: 1fr; }
+}
+
+/* Alert demo phone in the hero, next to the price */
+.hero-demo { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0; }
+.hero-demo .demo-phone { zoom: 0.78; }
+.demo { grid-template-columns: 1fr; margin-top: 24px; }
+.demo-copy { max-width: 760px; }
+@media (max-width: 1100px) {
+    .site-hero { grid-template-columns: 1fr auto; }
+    .hero-demo { grid-column: 1 / -1; }
+}
+@media (max-width: 820px) {
+    .site-hero { grid-template-columns: 1fr; }
+    .hero-demo .demo-phone { zoom: 1; }
+    .hero-demo { order: -1; }
+}
+
+/* The car only shows inside the map, so it drives in from below and out the top. */
+.demo-mapclip { position: absolute; top: 29.7%; bottom: 3.9%; left: 4.05%; right: 4.1%; overflow: hidden; border-radius: 12px; }
+
+/* Heading cone above the location dot, like the app (driving north). */
+.demo-dot { overflow: visible; }
+.demo-dot::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 80%;
+    width: 22px;
+    height: 28px;
+    transform: translateX(-50%);
+    clip-path: polygon(0 0, 100% 0, 56% 100%, 44% 100%);
+    background: linear-gradient(to top, rgba(240, 149, 74, 0.95), rgba(240, 149, 74, 0));
+}
+
+
+/* ---------- Simple hero: one line, the product, the buttons ---------- */
+.hero2 {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 24px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 64px;
+    align-items: center;
+}
+.hero2 h1 {
+    margin: 0 0 16px;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+.hero2-sub { margin: 0 0 32px; font-size: clamp(19px, 2vw, 24px); line-height: 1.35; color: var(--muted); max-width: 30ch; }
+.hero2 .cta-row { gap: 12px; }
+.hero2-price { display: flex; align-items: baseline; gap: 16px; margin: 28px 0 0; }
+.hero2-price .big-price {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--accent);
+}
+.hero2-price .cur { font-size: 0.5em; vertical-align: 0.8em; }
+.hero2-price .per { font-size: 0.5em; }
+.hero2-trial { font-size: 18px; color: var(--muted); }
+.hero2 .hero-demo .demo-phone { zoom: 0.74; }
+
+.map-title {
+    max-width: 1440px;
+    margin: 24px auto 16px;
+    padding: 0 24px;
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: -0.02em;
+}
+.map-title span { display: block; font-size: 17px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 6px; }
+
+.features.three { grid-template-columns: repeat(3, 1fr); }
+.features.three .feature { background: none; border: none; padding: 0; }
+.features.three h3 { font-size: 21px; margin: 0 0 8px; }
+.features.three p { color: var(--muted); line-height: 1.5; margin: 0; }
+
+.big-quote { text-align: center; max-width: 820px; margin: 0 auto; }
+.big-quote .stars { color: var(--accent); letter-spacing: 4px; font-size: 20px; margin: 0 0 14px; }
+.big-quote blockquote { margin: 0 0 14px; font-size: clamp(24px, 3vw, 34px); line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; }
+.quote-by { color: var(--muted); margin: 0; }
+
+.bottom-cta h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.03em; }
+
+@media (max-width: 820px) {
+    .hero2 { grid-template-columns: 1fr; gap: 28px; padding-top: 16px; text-align: center; justify-items: center; }
+    .hero2 .hero-demo { order: -1; }
+    .hero2 .hero-demo .demo-phone { zoom: 1; }
+    .hero2-sub { margin-left: auto; margin-right: auto; }
+    .hero2 .cta-row, .hero2-price { justify-content: center; }
+    .features.three { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* Map that rolls under the car (stitched from app screenshots), with the app's fixed compass and Maps label on top. */
+.demo-mapclip { background: #202b3d; }
+.demo-strip { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
+.demo-mapclip .demo-dot { left: 52.9%; z-index: 1; }
+.demo-compass { position: absolute; left: 85%; top: 1.5%; width: 12.6%; height: auto; z-index: 2; }
+.demo-legal { position: absolute; left: 2.6%; top: 95.7%; width: 23.7%; height: auto; z-index: 2; }
+
+/* Notification text: keep "Limit 35 mph" readable at the small phone size. */
+.demo-banner { left: 6px; right: 6px; padding: 9px 9px; }
+.demo-banner .demo-banner-title { white-space: normal; overflow: visible; }
+.demo-banner .demo-banner-title strong { font-size: 11px; letter-spacing: -0.015em; white-space: normal; }
+.demo-banner .demo-banner-title span { font-size: 9.5px; align-self: flex-start; }
+.demo-mapclip { transition: opacity 0.3s; }
+/* Zoomed in 1.5x around Reseda Blvd (52.9% across), so the road stays under the car. */
+.demo-strip { width: 150%; left: -26.45%; }
+/* The strip is a box (map picture + camera pin) that rolls under the car. */
+.demo-strip img { display: block; width: 100%; height: auto; }
+/* App-style camera pin, drawn on top of the map: its circle is 18px, 20% bigger than the 15px car dot. */
+.demo-pin { position: absolute; left: 52.86%; top: 45.06%; width: 24px; height: 36px; transform: translate(-50%, -50%); }
+.demo-pin svg { display: block; width: 24px; height: 36px; }
+.demo-pin b {
+    position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
+    font: 700 9px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    color: #e8e8ed; white-space: nowrap; text-shadow: 0 0 3px #1c2433, 0 0 3px #1c2433;
+}
+/* Same pin as the app on iPhone, a little bigger: circle about 21px (car dot is 15px). */
+.demo-pin { width: 28px; height: 42px; transform: translate(-50%, -50%); }
+.demo-pin svg { width: 28px; height: 42px; }
+.demo-pin b { top: 40px; font-size: 10px; }
+
+/* ---------- Screenshots row under the hero ---------- */
+.shots { max-width: 1100px; margin: 0 auto 32px; padding: 0 24px; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.shot figcaption { font-size: 17px; font-weight: 600; }
+.shot-phone { zoom: 0.74; }
+.lock-screen {
+    color: #fff; text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    background: #0b0b0d;
+}
+.lock-date { margin: 0; padding-top: 19%; font-size: 17px; font-weight: 600; opacity: 0.92; }
+.lock-time { margin: 0; font-size: 84px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; opacity: 0.95; }
+.lock-note {
+    position: absolute; left: 10px; right: 10px; bottom: 22%;
+    display: flex; gap: 10px; align-items: center; text-align: left;
+    padding: 11px 12px; border-radius: 22px;
+    background: rgba(40, 40, 46, 0.78);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.lock-note img { border-radius: 9px; flex-shrink: 0; }
+.lock-note div { min-width: 0; flex: 1; }
+.lock-note p { margin: 0; font-size: 13px; line-height: 1.3; }
+.lock-note-top { display: flex; justify-content: space-between; font-size: 10.5px !important; font-weight: 700; letter-spacing: 0.02em; opacity: 0.85; }
+.lock-note-top span:last-child { font-weight: 400; letter-spacing: 0; opacity: 0.8; }
+.lock-note-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lock-btn { position: absolute; bottom: 5%; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+.lock-btn.left { left: 12%; }
+.lock-btn.right { right: 12%; }
+@media (max-width: 820px) { .shot-phone { zoom: 1; } .shot-phone { width: min(330px, 88vw); } }
+/* Swipe-away animation: app -> app switcher -> card flicked up -> home screen. */
+.swipe-screen > img, .sw-card { position: absolute; }
+.sw-home, .sw-blur { inset: 0; width: 100%; height: 100%; }
+.sw-blur { filter: blur(10px) brightness(0.35); transform: scale(1.08); transition: opacity 0.35s; }
+.sw-card {
+    left: 0; top: 0; width: 100%; height: 100%;
+    transform-origin: 50% 50%;
+    transition: transform 0.45s cubic-bezier(.3,.7,.2,1), opacity 0.3s;
+}
+.sw-app { display: block; width: 100%; height: 100%; border-radius: 0; transition: border-radius 0.45s; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.sw-label {
+    position: absolute; left: 0; right: 0; top: -9%;
+    display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0;
+    color: #fff; font: 600 24px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    opacity: 0; transition: opacity 0.3s;
+}
+.sw-label img { width: 30px; height: 30px; border-radius: 7px; }
+.swipe-screen.switcher .sw-card, .swipe-screen.gone .sw-card { transform: translateY(4%) scale(0.66); }
+.swipe-screen.switcher .sw-app, .swipe-screen.gone .sw-app { border-radius: 44px; }
+.swipe-screen.switcher .sw-label { opacity: 1; }
+.swipe-screen.gone .sw-card { transform: translateY(-135%) scale(0.66); transition: transform 0.42s cubic-bezier(.5,0,.75,.4); }
+.swipe-screen.home .sw-blur { opacity: 0; }
+.swipe-screen.home .sw-card { opacity: 0; transition: none; }
+.swipe-screen.reset .sw-card, .swipe-screen.reset .sw-app, .swipe-screen.reset .sw-blur { transition: none; }
+.shot figcaption { text-align: center; line-height: 1.35; }
+/* Auto setup panel: screenshots crossfade, with a tap ripple where to press. */
+.auto-screen > img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s; }
+.auto-screen > img.on { opacity: 1; }
+.tap {
+    position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55); border: 2px solid rgba(255, 255, 255, 0.9);
+    opacity: 0; transform: scale(0.6); pointer-events: none; z-index: 3;
+}
+.tap.go { animation: tap 0.6s ease-out; }
+@keyframes tap { 0% { opacity: 0; transform: scale(0.6); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* ---------- "Set it and forget it" Auto Mode story ---------- */
+.auto-demo { max-width: 1100px; margin: 0 auto 40px; padding: 24px; }
+.auto-demo h2 { text-align: center; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; margin: 0 0 28px; }
+.auto-demo h2 span { color: var(--accent); white-space: nowrap; }
+.auto-demo-row { display: flex; justify-content: center; align-items: center; gap: 56px; }
+.story .layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s; }
+.story .layer.on { opacity: 1; }
+.story .l-auto > img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s; }
+.story .l-auto > img.on { opacity: 1; }
+.story .l-off { background: #000; }
+.story .lock-note { transform: translateY(30px); opacity: 0; transition: transform 0.4s cubic-bezier(.2,.8,.2,1), opacity 0.3s; }
+.story .l-lock.alert .lock-note { transform: none; opacity: 1; }
+.story-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; max-width: 340px; counter-reset: s; }
+.story-steps li { counter-increment: s; position: relative; padding-left: 52px; color: var(--muted); line-height: 1.4; transition: color 0.3s; }
+.story-steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    border: 2px solid var(--border); font-weight: 700; color: var(--muted); transition: all 0.3s;
+}
+.story-steps li strong { display: block; font-size: 20px; color: var(--muted); transition: color 0.3s; }
+.story-steps li.on, .story-steps li.on strong { color: var(--text); }
+.story-steps li.on::before { background: var(--accent); border-color: var(--accent); color: #000; }
+@media (max-width: 820px) { .auto-demo-row { flex-direction: column; gap: 28px; } }
+
+/* Pointing hand (like a link cursor) that presses where the ripple pops. The fingertip is at
+   the element's top-left offset (8px, 1.5px of the 24x28 drawing), so it lines up with the tap. */
+.hand {
+    position: absolute; width: 26px; height: 30px; margin: -2px 0 0 -9px; z-index: 4; pointer-events: none;
+    opacity: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M8 1.5c1.1 0 2 .9 2 2V12h.5V9.8c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8V12h.4v-1.2c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8V13h.2c.9 0 1.7.8 1.7 1.7V19c0 4.1-3.1 7.5-7.2 7.5h-1.6c-2.4 0-4.5-1.3-5.7-3.3L2.3 17c-.6-.9-.3-2.1.6-2.6.8-.5 1.9-.3 2.5.5L6 16V3.5c0-1.1.9-2 2-2z' fill='%23fff' stroke='%23111' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+    transform-origin: 9px 2px;
+}
+.hand.go { animation: hand-tap 1.1s ease-out; }
+@keyframes hand-tap {
+    0%   { opacity: 0; transform: translate(22px, 30px); }
+    35%  { opacity: 1; transform: translate(0, 0); }
+    50%  { transform: translate(0, 0) scale(0.86); }
+    62%  { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { opacity: 0; transform: translate(6px, 10px); }
+}
+.tap.go { animation: tap 0.6s ease-out 0.5s both; }
+
+/* Side (lock) button on the phone frame; it presses in with an orange glow. */
+.demo-phone { position: relative; }
+.demo-side-button {
+    position: absolute; right: -4px; top: 26%;
+    width: 4px; height: 74px; border-radius: 0 3px 3px 0;
+    background: #3a3a3c; transition: transform 0.12s, background 0.12s, box-shadow 0.12s;
+}
+.demo-side-button.pressed { transform: translateX(-3px); background: var(--accent); box-shadow: 0 0 14px 2px rgba(255, 159, 10, 0.8); }
+
+/* Hand outside the right edge, pointing left at the side button (the drawing points up, so turn it). */
+.side-hand { left: auto; right: -46px; top: calc(26% + 22px); margin: 0; width: 34px; height: 40px; transform-origin: 50% 50%; transform: rotate(-90deg); }
+.side-hand.go { animation: side-press 1.3s ease-out; }
+@keyframes side-press {
+    0%   { opacity: 0; transform: translateX(30px) rotate(-90deg); }
+    35%  { opacity: 1; transform: translateX(0) rotate(-90deg); }
+    50%  { transform: translateX(-6px) rotate(-90deg); }
+    62%  { transform: translateX(0) rotate(-90deg); opacity: 1; }
+    100% { opacity: 0; transform: translateX(16px) rotate(-90deg); }
+}
+/* The Auto switch in Settings, drawn over the screenshot so it slides on like the real one. */
+.auto-toggle {
+    position: absolute; left: 77%; top: 42.86%; width: 15.53%; height: 3.18%;
+    border-radius: 999px; background: #656569; z-index: 2; opacity: 0;
+    transition: background 0.25s;
+}
+.auto-toggle i {
+    position: absolute; top: 7%; left: 3%; width: 58%; height: 86%;
+    border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: left 0.25s cubic-bezier(.3,.7,.3,1);
+}
+.auto-toggle.show { opacity: 1; }
+.auto-toggle.on { background: #f09748; }
+.auto-toggle.on i { left: 39%; }
+/* Other (made-up, unbranded) apps beside SpotterLA in the app switcher. */
+.sw-other { position: absolute; inset: 0; opacity: 0; transition: transform 0.45s cubic-bezier(.3,.7,.2,1), opacity 0.3s; }
+.sw-other.left  { transform: translateX(-74%) translateY(4%) scale(0.66); }
+.sw-other.right { transform: translateX(74%) translateY(4%) scale(0.66); }
+.sw-other > div { position: absolute; inset: 0; border-radius: 44px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); padding: 22% 12% 0; }
+.swipe-screen.switcher .sw-other, .swipe-screen.gone .sw-other { opacity: 1; }
+.swipe-screen.gone .sw-other.left  { transform: translateX(-60%) translateY(4%) scale(0.66); }
+.swipe-screen.gone .sw-other.right { transform: translateX(60%) translateY(4%) scale(0.66); }
+.swipe-screen.home .sw-other, .swipe-screen.app .sw-other { opacity: 0; }
+/* a music player */
+.o-music { background: #1b1f2e; }
+.o-music b { display: block; aspect-ratio: 1; border-radius: 18px; background: linear-gradient(135deg, #ff7a59, #7a5cff); margin-bottom: 14%; }
+.o-music i { display: block; height: 14px; border-radius: 7px; background: rgba(255,255,255,.75); margin-bottom: 10px; }
+.o-music i.short { width: 55%; background: rgba(255,255,255,.4); }
+.o-music span { display: block; height: 6px; border-radius: 3px; margin-top: 18%; background: linear-gradient(90deg, #fff 40%, rgba(255,255,255,.25) 40%); }
+/* a notes app */
+.o-notes { background: #f4f1e8; }
+.o-notes b { display: block; height: 26px; width: 60%; border-radius: 8px; background: #2b2b2b; margin-bottom: 14%; }
+.o-notes i { display: block; height: 12px; border-radius: 6px; background: #c9c4b6; margin-bottom: 16px; }
+.o-notes i.short { width: 62%; }
+/* Home screen after the swipe: SpotterLA among a few made-up, unbranded apps. */
+.sw-homegrid { position: absolute; inset: 0; padding: 18% 7% 0; opacity: 0; transition: opacity 0.35s; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+.swipe-screen.home .sw-homegrid { opacity: 1; }
+.hg { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 22px; justify-items: center; }
+.hi { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.hi em { font-style: normal; font-size: 11px; color: #e8e8ed; }
+.ico { width: 60px; height: 60px; border-radius: 15px; display: grid; place-items: center; overflow: hidden; }
+.ico svg { width: 58%; height: 58%; }
+.ico.spot img { width: 100%; height: 100%; }
+.c-music { background: linear-gradient(160deg, #ff6b8b, #e2365c); }
+.c-weather { background: linear-gradient(160deg, #4aa8ff, #1f6fe0); }
+.c-mail { background: linear-gradient(160deg, #3d8bff, #2563eb); }
+.c-notes { background: linear-gradient(160deg, #ffd65c, #f2b705); }
+.c-photos { background: linear-gradient(160deg, #a78bfa, #7c3aed); }
+.c-clock { background: #1c1c1e; border: 1px solid #333; }
+.c-cal { background: #fff; }
+.c-cal svg { width: 80%; height: 80%; }
+.c-phone { background: linear-gradient(160deg, #4cd964, #22a447); }
+.c-chat { background: linear-gradient(160deg, #5be27a, #2fb350); }
+.c-web { background: linear-gradient(160deg, #38bdf8, #0e7ad6); }
+.c-cam { background: linear-gradient(160deg, #6b7280, #374151); }
+.dock {
+    position: absolute; left: 4%; right: 4%; bottom: 3.5%; padding: 14px 0;
+    display: flex; justify-content: space-around; border-radius: 34px; background: rgba(255,255,255,0.1);
+}
+.story-steps li { cursor: pointer; border-radius: 12px; }
+.story-steps li:hover strong { color: var(--text); }
+.story-steps li:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+/* Switcher like the real one: label (icon + name) above the current card, previous app tucked mostly behind it on the left */
+.sw-card .sw-label, .sw-other .sw-label { justify-content: flex-start; left: 6%; top: -8.5%; }
+.sw-other .sw-label { opacity: 1; }
+.mini-music { width: 30px; height: 30px; border-radius: 7px; background: linear-gradient(135deg, #ff7a59, #7a5cff); display: block; }
+.sw-other.left { transform: translateX(-22%) translateY(4%) scale(0.66); }
+.swipe-screen.gone .sw-other.left { transform: translateX(0) translateY(4%) scale(0.66); }
+/* On phones, size both demo phones so the whole phone fits on screen (with Safari's bars showing) */
+@media (max-width: 820px) {
+    .demo-phone, .shot-phone { width: min(330px, 88vw, calc((100svh - 110px) / 2.2)); }
+}
+/* Thinner bezel: 6px frame, outer corner = screen corner + 6 */
+.demo-phone { padding: 6px; border-radius: 44px; }
+/* Slim status bar: just time and battery */
+.demo-status { height: 4.5%; font-size: 11px; padding: 0 20px 0 26px; }
+.demo-icons i { width: 18px; height: 9px; border-radius: 2.5px; }
+/* Let the app sit higher under the slim status bar so it fills more of the screen */
+.demo-screen > :not(.demo-status):not(.demo-banner):not(#demo-sound) { transform: translateY(-2%); }
+.demo-icons { font-size: 8px; }
+.demo-banner { top: 5%; }
+/* Same slim bar, original-size time, signal and battery */
+.demo-status { font-size: 13px; padding: 0 22px 0 30px; }
+.demo-icons { font-size: 9px; }
+.demo-icons i { width: 20px; height: 10px; border-radius: 3px; }
+/* Network bars: four rising bars */
+.sig { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; margin-right: 2px; }
+.sig s { display: block; width: 3px; border-radius: 1px; background: #fff; }
+.sig s:nth-child(1) { height: 4px; }
+.sig s:nth-child(2) { height: 6px; }
+.sig s:nth-child(3) { height: 8px; }
+.sig s:nth-child(4) { height: 10px; }
+.demo-icons { letter-spacing: 0; font-weight: 600; font-size: 11px; }
+#auto-mode { scroll-margin-top: 70px; }
+/* Help pages */
+.help-body { max-width: 680px; margin: 0 auto 56px; padding: 0 24px; }
+.help-body h1 { font-size: clamp(32px, 5vw, 46px); letter-spacing: -0.03em; margin: 16px 0 24px; }
+.help-body h2 { font-size: 26px; letter-spacing: -0.02em; margin: 8px 0 10px; }
+.help-body h3 { font-size: 17px; margin: 22px 0 6px; }
+.help-body p { color: var(--muted); line-height: 1.55; margin: 0 0 10px; }
+.help-body strong { color: var(--text); }
+.help-card { display: block; padding: 20px 22px; border-radius: 18px; background: rgba(255,255,255,0.06); color: var(--text); text-decoration: none; margin-bottom: 14px; }
+.help-card:hover { background: rgba(255,255,255,0.1); }
+.help-card strong { display: block; font-size: 20px; margin-bottom: 4px; }
+.help-card span { color: var(--muted); }
+.help-more { margin-top: 28px; }
+.auto-demo h1 { text-align: center; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; margin: 8px 0 28px; }
+.auto-demo h1 span { color: var(--accent); white-space: nowrap; }
+.features.three { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; }
+@media (max-width: 820px) { .features.three { grid-template-columns: 1fr; } }
+/* Home page: just the map; the full list lives on /cameras */
+.map-only { grid-template-columns: 1fr; }
+.map-only .camera-panel { display: none; }
+.map-more { text-align: center; margin: 14px 0 40px; }
+.map-more a { color: var(--accent); text-decoration: none; font-weight: 600; }
+/* Map lines up with the hero ("Know before the flash.") */
+.map-title { max-width: 1100px; }
+.map-workspace.map-only { width: auto; max-width: 1052px; margin-left: auto; margin-right: auto; }
+@media (max-width: 1100px) { .map-workspace.map-only { margin-left: 24px; margin-right: 24px; } }
+.map-workspace.map-only { padding: 0; }
+/* Two reviews side by side; stacked on phones */
+.two-quotes { max-width: 1052px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.two-quotes figure { margin: 0; }
+.two-quotes blockquote { font-size: clamp(20px, 2.2vw, 26px); }
+@media (max-width: 820px) { .two-quotes { grid-template-columns: 1fr; gap: 36px; } }
+.demo-icons i { background: linear-gradient(90deg, #34c759 70%, transparent 70%); background-clip: content-box; }
+/* First screen: hero fills exactly one screen, with a down arrow to Auto Mode */
+html { scroll-behavior: smooth; }
+.hero2 { position: relative; min-height: calc(100svh - 84px); box-sizing: border-box; padding-bottom: 64px; align-content: center; }
+.next-arrow {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    width: 44px; height: 44px; display: grid; place-items: center;
+    color: var(--text); opacity: 0.75; border-radius: 50%;
+    animation: next-bob 1.8s ease-in-out infinite;
+}
+.next-arrow:hover { opacity: 1; }
+@keyframes next-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+@media (prefers-reduced-motion: reduce) { .next-arrow { animation: none; } html { scroll-behavior: auto; } }
+#auto-mode { scroll-margin-top: 0; }
+
+/* Phones: shrink the demo phone (whole thing, text included) so phone + headline + badges + price fit one screen */
+@media (max-width: 820px) {
+    .hero2 { gap: 14px; padding-top: 0; }
+    .hero2 .hero-demo { gap: 8px; padding: 0; }
+    .hero2 .hero-demo .demo-phone { width: 330px; zoom: 0.5; }
+    .hero2 h1 { margin-bottom: 6px; }
+}
+@media (max-width: 820px) and (min-height: 800px) { .hero2 .hero-demo .demo-phone { zoom: 0.56; } }
+@media (max-width: 820px) and (min-height: 900px) { .hero2 .hero-demo .demo-phone { zoom: 0.64; } }
+@media (max-width: 820px) and (max-height: 700px) { .hero2 .hero-demo .demo-phone { zoom: 0.42; } }
+/* Screen 2: Auto Mode fills its own screen, so the map starts on the next one */
+.auto-demo { min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; margin-bottom: 0; }
+.auto-demo { position: relative; padding-bottom: 72px; }
+#map-title { scroll-margin-top: 16px; }
+/* Arrow under the map sits in the flow, centered */
+.next-arrow.map-next { position: relative; left: auto; bottom: auto; margin: 12px auto 24px; animation-name: next-bob-flow; }
+@keyframes next-bob-flow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+#reviews { scroll-margin-top: 24px; }
+/* Screen 4: reviews + download fill one screen (footer just below) */
+.content-sections { min-height: calc(100svh - 110px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 56px; padding-top: 24px; padding-bottom: 24px; }
+.content-sections .section { padding-top: 0; margin: 0 auto; width: 100%; }
+#reviews { scroll-margin-top: 0; }
+@media (max-width: 820px) {
+    .content-sections { gap: 36px; }
+    .two-quotes { gap: 24px; }
+    .two-quotes blockquote { font-size: 19px; }
+    .big-quote .stars { margin-bottom: 8px; font-size: 17px; }
+    .bottom-cta h2 { font-size: 30px; margin-bottom: 14px; }
+}
+.site-footer { margin: 0 auto; }
+/* Phone first screen, round 2: tighter so the price and arrow fit above Safari's bar */
+@media (max-width: 820px) {
+    .nav { padding-top: 8px; padding-bottom: 4px; }
+    .hero2 { gap: 10px; padding-bottom: 56px; }
+    .hero2 h1 { font-size: 36px; line-height: 1.05; margin: 0 0 4px; }
+    .hero2-sub { font-size: 17px; margin: 0 0 12px; }
+    .hero2 .demo-sound { padding: 7px 16px; font-size: 14px; }
+    .hero2 .hero-demo .demo-phone { zoom: 0.46; }
+    .hero2-price { margin-top: 10px; }
+}
+@media (max-width: 820px) and (min-height: 800px) { .hero2 .hero-demo .demo-phone { zoom: 0.5; } }
+@media (max-width: 820px) and (min-height: 900px) { .hero2 .hero-demo .demo-phone { zoom: 0.58; } }
+@media (max-width: 820px) and (max-height: 700px) { .hero2 .hero-demo .demo-phone { zoom: 0.4; } }
+/* Phones: normal flowing page, no arrows, no one-screen sections; demo sits under the price, full size */
+@media (max-width: 820px) {
+    .next-arrow { display: none; }
+    .hero2, .auto-demo { min-height: 0; }
+    #screen-4 { min-height: 0 !important; }
+    .hero2 { padding-bottom: 32px; }
+    .hero2 .hero-demo { order: 0; margin-top: 12px; }
+    .hero2 .hero-demo .demo-phone { width: min(300px, 82vw) !important; zoom: 1 !important; }
+}
+/* Phones: header like the app's — icon on the left, a bigger "SpotterLA" centered */
+@media (max-width: 820px) {
+    .nav { position: relative; min-height: 60px; }
+    .brand > span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 30px; white-space: nowrap; }
+    .nav-links a { margin-left: 0; font-size: 14px; }
+}
+/* Menu button (phones only): round dark button like the app's gear, with a menu */
+.nav-menu { display: none; position: relative; }
+.nav-menu summary { list-style: none; cursor: pointer; width: 42px; height: 42px; border-radius: 50%; background: #1c1c1e; color: var(--accent); display: grid; place-items: center; }
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu nav { position: absolute; right: 0; top: 50px; z-index: 50; min-width: 190px; padding: 6px; border-radius: 16px; background: #1c1c1e; box-shadow: 0 12px 32px rgba(0,0,0,.5); display: flex; flex-direction: column; }
+.nav-menu nav a { color: var(--text); text-decoration: none; padding: 12px 14px; border-radius: 10px; font-size: 17px; }
+.nav-menu nav a:active, .nav-menu nav a:hover { background: rgba(255,255,255,.08); }
+/* Phones: same sizes as the app's header — icon left, title centered, button right */
+@media (max-width: 820px) {
+    .nav { padding: 10px 16px 6px; min-height: 62px; }
+    .nav-links { display: none; }
+    .nav-menu { display: block; }
+    .brand img { width: 62px; height: 62px; border-radius: 14px; }
+    .brand > span { font-size: 34px; }
+}
+/* Alert banner: left-aligned like a real notification, solid so the app doesn't show through */
+.demo-banner { text-align: left; background: #2c2c30; }
+@media (max-width: 820px) { .hero2-price .big-price { font-size: 42px; } }
+@media (max-width: 820px) { .hero2 .hero-demo { margin-top: 1px; } }   /* space under the price: 22px -> 11px */
+/* Home screen icons: sized to the phone screen so they never crowd */
+.hi { width: 100%; }
+.ico { width: 72%; height: auto; aspect-ratio: 1; border-radius: 23%; }
+.hi em { font-size: 10px; white-space: nowrap; }
+/* Behind the app switcher, the home screen (with its icons) shows blurred, then sharpens on the home screen */
+.sw-home, .sw-homegrid { transition: opacity 0.35s, filter 0.35s, transform 0.35s; }
+.swipe-screen.switcher .sw-blur, .swipe-screen.gone .sw-blur { opacity: 0; }
+.swipe-screen.switcher .sw-home, .swipe-screen.gone .sw-home,
+.swipe-screen.switcher .sw-homegrid, .swipe-screen.gone .sw-homegrid { opacity: 1; filter: blur(10px) brightness(0.35); transform: scale(1.08); }
+.story .layer { bottom: -2.5%; }   /* cover the strip left by moving the app up 2% */
+.story .layer.on { transition: none; }   /* new screen appears instantly (no fade-in), e.g. app -> swipe in step 2 */
+/* Auto Mode: phone with its sound button underneath */
+.story-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+/* ---- Consistency pass ---- */
+/* One size for every section heading */
+.auto-demo h2, .auto-demo h1, .map-title, .bottom-cta h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; }
+/* Both demo phones the same size, and both sound buttons the same */
+.hero2 .hero-demo .demo-phone, .shot-phone { zoom: 0.74; }
+@media (max-width: 820px) {
+    .auto-demo h2, .auto-demo h1, .map-title, .bottom-cta h2 { font-size: 30px; }
+    .shot-phone, .hero2 .hero-demo .demo-phone { width: min(300px, 82vw) !important; zoom: 1 !important; }
+    .demo-sound { padding: 7px 16px; font-size: 14px; }
+}
+.landing main.help-body { max-width: 680px; margin: 0 auto 56px; padding: 0 24px; }
+/* Heading's second line: the app's orange AUTO button */
+.auto-demo .auto-pill {
+    display: table; margin: 14px auto 0; padding: 0.18em 0.8em;
+    border-radius: 999px; background: var(--accent); color: #111;
+    font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap;
+}
+/* Computers: size both demo phones by screen height so each screen (hero, AUTO) fits without scrolling */
+@media (min-width: 821px) and (max-height: 960px) { .hero2 .hero-demo .demo-phone, .shot-phone { zoom: 0.68; } }
+@media (min-width: 821px) and (max-height: 860px) { .hero2 .hero-demo .demo-phone, .shot-phone { zoom: 0.6; } }
+@media (min-width: 821px) and (max-height: 760px) { .hero2 .hero-demo .demo-phone, .shot-phone { zoom: 0.52; } }
+@media (min-width: 821px) {
+    .auto-demo { padding-top: 16px; padding-bottom: 56px; }
+    .auto-demo h2, .auto-demo h1 { margin-bottom: 18px; }
+    .auto-demo .auto-pill { margin-top: 8px; }
+}
+/* Computers: phones 10% bigger */
+@media (min-width: 821px) { .hero2 .hero-demo .demo-phone, .shot-phone { zoom: 0.814; } }
+@media (min-width: 821px) and (max-height: 960px) { .hero2 .hero-demo .demo-phone, .shot-phone { zoom: 0.748; } }
+@media (min-width: 821px) and (max-height: 860px) { .hero2 .hero-demo .demo-phone, .shot-phone { zoom: 0.66; } }
+@media (min-width: 821px) and (max-height: 760px) { .hero2 .hero-demo .demo-phone, .shot-phone { zoom: 0.572; } }
+.always-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.always-b { color: var(--text); }
+#always { scroll-margin-top: 20px; }
+.bottom-price { justify-content: center; }   /* same spacing as the top price */
+.bottom-cta .cta-row { gap: 12px; }   /* same as the top badges */
+/* Price under the badges: one rule for top and bottom (beats any section's paragraph margins) */
+body.landing .hero2-price { margin: 28px 0 0; }
+@media (max-width: 820px) { body.landing .hero2-price { margin-top: 10px; } }   /* top price unchanged (10px); bottom matches it */

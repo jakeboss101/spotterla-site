@@ -4,37 +4,45 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SpotterLA: Speed camera alerts for Los Angeles</title>
-    <meta name="description" content="See Los Angeles speed camera locations on a live map. SpotterLA gives you a chime and the speed limit before every LA speed camera.">
+    <meta name="description" content="An alert before every LA speed camera, even with your phone locked. See every Los Angeles speed camera on a live map.">
     <meta property="og:title" content="SpotterLA: Speed camera alerts for Los Angeles">
-    <meta property="og:description" content="See Los Angeles speed camera locations on a live map. Get a chime and the speed limit before every LA speed camera.">
-    <meta property="og:image" content="https://spotterla.com/images/icon.png">
+    <meta property="og:description" content="An alert before every LA speed camera, even with your phone locked. See every Los Angeles speed camera on a live map.">
+    <meta property="og:image" content="https://spotterla.com/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://spotterla.com/">
     <!-- <meta name="apple-itunes-app" content="app-id=APP_ID_HERE"> -->
     <meta name="theme-color" content="#0b0b0d">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/style.css?v=3">
+    <link rel="stylesheet" href="/style.css?v=91">
 </head>
 <body class="landing">
 
 <nav class="nav">
     <a class="brand" href="/"><img src="/images/icon.png" alt="" width="44" height="44"><span>Spotter<span class="brand-la">LA</span></span></a>
     <div class="nav-links">
-        <a href="#camera-map">Camera map</a>
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
+        <a href="/#camera-map">Camera map</a>
+        <a href="/help">Help</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
     </div>
+    <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+        <nav onclick="this.parentNode.open = false">
+            <a href="/#camera-map">Camera map</a>
+            <a href="/help">Help</a>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy</a>
+        </nav>
+    </details>
 </nav>
 
-<header class="site-hero">
-    <div class="hero-copy">
-        <p class="eyebrow">Be informed</p>
-        <h1>Speed camera (Spotted) <span>&#128064;</span></h1>
-        <p class="lead">Signs are easy to miss. SpotterLA gives you a chime and the speed limit before every LA speed camera,<br>because every driver deserves to know the rules before they're enforced.</p>
-        <p class="camera-count" aria-live="polite">
-            <strong data-count="total"><!-- COUNT:START -->125<!-- COUNT:END --> LA speed cameras</strong>
-        </p>
+<header class="hero2">
+    <div class="hero2-copy">
+        <h1>Know before the flash.</h1>
+        <p class="hero2-sub">An alert before every LA speed camera.</p>
         <div class="cta-row">
             <a class="store-badge" href="https://apps.apple.com/us/app/spotterla/id6831798615">
                 <img src="/images/app-store-badge.svg" alt="Download on the App Store" width="144" height="48">
@@ -42,20 +50,70 @@
             <a class="store-badge play-badge" href="https://play.google.com/store/apps/details?id=com.spotterla.app&amp;pcampaignid=web_share">
                 <img src="/images/google-play-badge.png" alt="Get it on Google Play" width="185" height="71">
             </a>
-            <p class="cta-note">7 days free, then $9.99/year</p>
         </div>
+        <p id="pricing" class="hero2-price" aria-label="$10 per year, 7 days free"><span class="big-price"><span class="cur">$</span>10<span class="per">/YR</span></span><span class="hero2-trial">7 days free</span></p>
     </div>
-    <section id="pricing" class="pricing hero-pricing" aria-label="Pricing">
-        <div class="price-card">
-            <p class="price-label"><span class="price-brand">Spotter<span class="brand-la">LA</span></span> Pro</p>
-            <p class="price big-price" aria-label="$10 per year"><span class="cur">$</span>10<span class="per">/YR</span></p>
-            <p class="price-sub handwritten">We keep it simple.</p>
+    <div class="hero-demo">
+        <div class="demo-phone" id="demo-phone"><span class="demo-side-button" aria-hidden="true"></span>
+            <div class="demo-screen">
+                <img class="demo-map" src="/images/demo/app-map.jpg?v=7" alt="SpotterLA map with a speed camera on Reseda Blvd, limit 35 mph" width="603" height="1311">
+                <div class="demo-status" aria-hidden="true"><span>8:15</span><span class="demo-icons"><b class="sig"><s></s><s></s><s></s><s></s></b>LTE <i></i></span></div>
+                <div class="demo-mapclip" aria-hidden="true"><div class="demo-strip"><img src="/images/demo/map-strip.jpg" alt="" width="1065" height="2690"><span class="demo-pin"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 3.6 L15.9 10.6 H8.1 Z M12 32.4 L15.9 25.4 H8.1 Z" fill="#e8574a" stroke="#111" stroke-width="0.9" stroke-linejoin="round"/><circle cx="12" cy="18" r="8.9" fill="#e8574a" stroke="#111" stroke-width="1.7"/><rect x="7.4" y="14.8" width="9.2" height="6.6" rx="1.5" fill="#fff"/><rect x="10" y="13.4" width="4" height="1.9" rx=".6" fill="#fff"/><circle cx="12" cy="18.1" r="2.1" fill="#e8574a"/><circle cx="12" cy="18.1" r="1.1" fill="#fff"/><circle cx="15" cy="15.9" r=".5" fill="#e8574a"/></svg><b>35 mph</b></span></div><span class="demo-dot"></span><img class="demo-compass" src="/images/demo/compass.png" alt="" width="140" height="140"><img class="demo-legal" src="/images/demo/maps-legal.png" alt="" width="262" height="60"></div>
+                <div class="demo-banner" role="img" aria-label="Notification: Speed camera ahead, limit 35 mph, Reseda Blvd, Kinzie St to Superior St">
+                    <img src="/images/icon.png" alt="" width="34" height="34">
+                    <div><p class="demo-banner-title"><strong>Speed camera ahead &middot; Limit&nbsp;35&nbsp;mph</strong><span>now</span></p><p>Reseda Blvd, Kinzie St to Superior St</p></div>
+                </div>
+            </div>
         </div>
-    </section>
+        <button id="demo-sound" class="demo-sound" type="button" aria-pressed="false">&#128264; Play with sound</button>
+    </div>
+    <a class="next-arrow" href="#auto-mode" aria-label="Next: Auto"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
+<section class="auto-demo" id="auto-mode" aria-labelledby="auto-title">
+    <h2 id="auto-title">Set it and forget it. <span class="auto-pill">AUTO</span></h2>
+    <div class="auto-demo-row">
+        <div class="story-col">
+        <div class="demo-phone shot-phone">
+            <span class="demo-side-button" id="story-side" aria-hidden="true"></span>
+            <span class="hand side-hand" id="story-side-hand" aria-hidden="true"></span>
+            <div class="demo-screen story" id="story" role="img" aria-label="Turn on Auto in Settings, swipe the app away, and on your next drive the camera alert appears on the lock screen">
+                <div class="layer l-auto"><img src="/images/demo/auto-0.jpg?v=11" alt="" width="603" height="1311"><img src="/images/demo/auto-1.jpg" alt="" width="603" height="1311"><img src="/images/demo/app-map.jpg?v=7" alt="" width="603" height="1311"><span class="auto-toggle" aria-hidden="true"><i></i></span><span class="tap" aria-hidden="true"></span><span class="hand" aria-hidden="true"></span></div>
+                <div class="layer l-swipe swipe-screen app">
+                    <img class="sw-home" src="/images/demo/home-plain.jpg" alt="" width="603" height="1311"><div class="sw-homegrid"><div class="hg"><div class="hi"><span class="ico spot"><img src="/images/icon.png" alt="" width="60" height="60"></span><em>SpotterLA</em></div><div class="hi"><span class="ico c-music"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18V6l10-2v12"/><circle fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" cx="6.5" cy="18" r="2.5"/><circle fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" cx="16.5" cy="16" r="2.5"/></svg></span><em>Music</em></div><div class="hi"><span class="ico c-weather"><svg viewBox="0 0 24 24"><circle fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="4"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><em>Weather</em></div><div class="hi"><span class="ico c-mail"><svg viewBox="0 0 24 24"><rect fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/></svg></span><em>Mail</em></div></div></div>
+                    <img class="sw-blur" src="/images/demo/home-plain.jpg" alt="" width="603" height="1311">
+                    <div class="sw-card"><p class="sw-label"><img src="/images/icon.png" alt="" width="30" height="30">SpotterLA</p><img class="sw-app" src="/images/demo/app-map.jpg?v=7" alt="" width="603" height="1311"></div>
+                </div>
+                <div class="layer l-lock lock-screen">
+                    <p class="lock-date">Monday, December 14</p>
+                    <p class="lock-time">8:15</p>
+                    <div class="lock-note">
+                        <img src="/images/icon.png" alt="" width="38" height="38">
+                        <div>
+                            <p class="lock-note-top"><span>SpotterLA</span><span>now</span></p>
+                            <p class="lock-note-title">Speed camera ahead &middot; Limit&nbsp;35&nbsp;mph</p>
+                            <p>Reseda Blvd, Kinzie St to Superior St</p>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="layer l-off"></div>
+                <div class="demo-status" aria-hidden="true"><span>8:15</span><span class="demo-icons"><b class="sig"><s></s><s></s><s></s><s></s></b>LTE <i></i></span></div>
+            </div>
+        </div>
+        <button id="story-sound" class="demo-sound" type="button" aria-pressed="false">&#128264; Play with sound</button>
+        </div>
+        <ol class="story-steps" id="story-steps">
+            <li class="on"><strong>Turn on Auto</strong>Once, with location set to <a class="always-link" href="/help/auto#always" onclick="event.stopPropagation()">Always</a>.</li>
+            <li><strong>Swipe it away</strong>Close the app and forget about it.</li>
+            <li><strong>Drive</strong>Camera Alerts turn on by themselves. The alert comes, even on your lock screen.</li>
+        </ol>
+    </div>
+    <a class="next-arrow" href="#map-title" aria-label="Next: camera map"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
 
 <main>
-    <section id="camera-map" class="map-workspace" aria-label="Los Angeles speed camera map and list">
+    <h2 class="map-title" id="map-title">Every camera, on one map. <span data-count="total"><!-- COUNT:START -->125<!-- COUNT:END --> LA speed cameras</span></h2>
+    <section id="camera-map" class="map-workspace map-only" aria-label="Los Angeles speed camera map and list">
         <div class="map-panel">
             <div class="map-toolbar">
                 <p><span class="dot live"></span> Speed camera</p>
@@ -212,97 +270,32 @@
             <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
         </aside>
     </section>
+    <a class="next-arrow map-next" href="#screen-4" aria-label="Next: reviews"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-    <div class="content-sections">
-        <section id="how" class="section">
-            <h2>How it works</h2>
-            <div class="steps">
-                <div class="step">
-                    <span class="step-number">1</span>
-                    <h3>Turn it on</h3>
-                    <p>Switch on Camera Alerts and allow location “Always” and notifications. That's it.</p>
-                </div>
-                <div class="step">
-                    <span class="step-number">2</span>
-                    <h3>Drive like normal</h3>
-                    <p>Use Maps, play music, leave your phone in the mount. SpotterLA works even when the app is closed.</p>
-                </div>
-                <div class="step">
-                    <span class="step-number">3</span>
-                    <h3>Hear the heads-up</h3>
-                    <p>A chime, then “Speed camera. Approaching. Limit 35.” Short enough to take in without looking down.</p>
-                </div>
-            </div>
+    <div class="content-sections" id="screen-4">
+        <section id="reviews" class="section big-quote two-quotes" aria-label="App Store reviews">
+            <figure>
+                <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <blockquote>&ldquo;Already got my money worth by saving me from getting a ticket.&rdquo;</blockquote>
+                <figcaption class="quote-by">Blackb33rd, App Store review</figcaption>
+            </figure>
+            <figure>
+                <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <blockquote>&ldquo;Normally I don&rsquo;t trust snitches, but this one warns me before the government takes an unsolicited glamour shot of my license plate.&rdquo;</blockquote>
+                <figcaption class="quote-by">Babershere, App Store review</figcaption>
+            </figure>
         </section>
-
-        <section class="section">
-            <h2>What you get</h2>
-            <div class="features">
-                <div class="feature">
-                    <h3>Voice alerts</h3>
-                    <p>Short and to the point. You hear the speed limit, so your eyes stay on the road.</p>
-                </div>
-                <div class="feature">
-                    <h3>Runs in the background</h3>
-                    <p>Turn on Camera Alerts once and drive. Alerts keep coming with your phone locked or while you use Maps or music.</p>
-                </div>
-                <div class="feature">
-                    <h3>Camera map</h3>
-                    <p>The map follows you as you drive, with each camera's speed limit right on its pin.</p>
-                </div>
-                <div class="feature">
-                    <h3>Your location stays on your phone</h3>
-                    <p>No account, no ads, no tracking. Your location is never sent to us or anyone else.</p>
-                </div>
-                <div class="feature">
-                    <h3>Easy on your battery</h3>
-                    <p>GPS runs only while Camera Alerts are on, and turns off when you park.</p>
-                </div>
-                <div class="feature">
-                    <h3>Updated as the city adds cameras</h3>
-                    <p>Camera locations come from the city's speed camera program. We add new ones as they go up.</p>
-                </div>
+        <section class="section bottom-cta" aria-label="Download SpotterLA">
+            <h2>Know before the flash.</h2>
+            <div class="cta-row">
+            <a class="store-badge" href="https://apps.apple.com/us/app/spotterla/id6831798615">
+                <img src="/images/app-store-badge.svg" alt="Download on the App Store" width="144" height="48">
+            </a>
+            <a class="store-badge play-badge" href="https://play.google.com/store/apps/details?id=com.spotterla.app&amp;pcampaignid=web_share">
+                <img src="/images/google-play-badge.png" alt="Get it on Google Play" width="185" height="71">
+            </a>
             </div>
-        </section>
-
-        <section class="section">
-            <div class="info-card goal-card">
-                <h2>Our goal</h2>
-                <p>Help you build the habit of driving the limit. If one day you don't need SpotterLA anymore, we've done our job.</p>
-            </div>
-        </section>
-
-
-        <section id="faq" class="section faq">
-            <h2>Questions</h2>
-            <details>
-                <summary>Does SpotterLA work outside Los Angeles?</summary>
-                <p>Not yet. It covers speed cameras in the city of Los Angeles.</p>
-            </details>
-            <details>
-                <summary>Do I need to keep the app open?</summary>
-                <p>No. Turn on Camera Alerts, set location to “Always,” and SpotterLA works even when the app is closed.</p>
-            </details>
-            <details>
-                <summary>Will it drain my battery?</summary>
-                <p>Not much. GPS runs only while Camera Alerts are on and turns off after you park. The rest of the time, SpotterLA uses almost no battery.</p>
-            </details>
-            <details>
-                <summary>Is my location shared with anyone?</summary>
-                <p>No. Your location never leaves your iPhone. See the <a href="/privacy">privacy policy</a>.</p>
-            </details>
-            <details>
-                <summary>What happens when my free trial ends?</summary>
-                <p>If you keep auto-renew on, your $9.99 yearly plan starts and alerts keep working. If you turn it off, we'll remind you the day before the trial ends, and alerts pause after it does.</p>
-            </details>
-            <details>
-                <summary>Is this about dodging tickets?</summary>
-                <p>No. A lot of these cameras are near schools, and we built SpotterLA because a quick heads-up gets people to slow down right where it matters. The locations are public, published by the city. Please drive the speed limit.</p>
-            </details>
-            <details>
-                <summary>Where do the speed limits come from?</summary>
-                <p>From the city's published camera lists. If a camera's limit isn't listed, SpotterLA just says “Speed camera. Approaching.” Always go by the posted sign.</p>
-            </details>
+            <p class="hero2-price bottom-price" aria-label="$10 per year, 7 days free"><span class="big-price"><span class="cur">$</span>10<span class="per">/YR</span></span><span class="hero2-trial">7 days free</span></p>
         </section>
     </div>
 </main>
@@ -312,11 +305,20 @@
     <p>
         <a href="/cameras">Camera Map</a>
         <a href="/privacy">Privacy Policy</a>
+        <a href="/help">Help</a>
         <a href="/support">Support</a>
         <span>© 2026 Joseph Khan</span>
     </p>
 </footer>
 
-<script src="/scripts/map.js?v=3" defer></script>
+<script>
+    // Last screen = reviews + download + footer, exactly one screen tall.
+    (() => { const f = document.querySelector(".site-footer"), s = document.getElementById("screen-4");
+        const fit = () => s.style.minHeight = `calc(100svh - ${f.offsetHeight}px)`;
+        fit(); addEventListener("resize", fit); })();
+</script>
+<script src="/scripts/map.js?v=4" defer></script>
+<script src="/scripts/demo.js?v=35" defer></script>
+<script src="/scripts/nav.js?v=1" defer></script>
 </body>
 </html>

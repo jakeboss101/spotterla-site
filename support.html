@@ -2,37 +2,76 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="theme-color" content="#0b0b0d">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Support · SpotterLA</title>
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/style.css?v=3">
+    <link rel="stylesheet" href="/style.css?v=91">
 </head>
-<body>
-<main>
-    <header><a href="/">SpotterLA</a></header>
+<body class="landing">
+
+<nav class="nav">
+    <a class="brand" href="/"><img src="/images/icon.png" alt="" width="44" height="44"><span>Spotter<span class="brand-la">LA</span></span></a>
+    <div class="nav-links">
+        <a href="/#camera-map">Camera map</a>
+        <a href="/help">Help</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+    </div>
+    <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+        <nav onclick="this.parentNode.open = false">
+            <a href="/#camera-map">Camera map</a>
+            <a href="/help">Help</a>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy</a>
+        </nav>
+    </details>
+</nav>
+
+<main class="help-body">
 
     <h1>Support</h1>
     <p>Questions, a missing camera, or a bug? Email <a href="mailto:support@spotterla.com">support@spotterla.com</a>.</p>
 
     <h2>Alerts aren't working in the background</h2>
-    <p>Open <strong>Settings › SpotterLA › Location</strong> and choose <strong>Always</strong>, with <strong>Precise Location</strong> turned on. Make sure notifications are allowed too.</p>
+    <h3>iPhone</h3>
+    <p>Open <strong>Settings › Apps › SpotterLA › Location</strong> and choose <strong>Always</strong>, with <strong>Precise Location</strong> on. Make sure notifications are allowed too.</p>
+    <h3>Android</h3>
+    <p>Open <strong>Settings › Apps › SpotterLA › Permissions › Location</strong> and choose <strong>Allow all the time</strong>, with <strong>Use precise location</strong> on. Make sure notifications are allowed too.</p>
+    <p>See it step by step: <a href="/help/auto">Auto</a>.</p>
 
     <h2>Managing or canceling your subscription</h2>
-    <p>Subscriptions are handled by Apple. In SpotterLA, open the settings menu and tap <strong>Manage Subscription</strong>, or go to <strong>Settings › your name › Subscriptions</strong> on your iPhone.</p>
+    <h3>iPhone</h3>
+    <p>Subscriptions are handled by Apple. In SpotterLA, open the settings menu and tap <strong>Manage Subscription</strong>, or go to <strong>Settings › your name › Subscriptions</strong>.</p>
+    <h3>Android</h3>
+    <p>Subscriptions are handled by Google Play. In SpotterLA, open the settings menu and tap <strong>Manage Subscription</strong>, or open the <strong>Play Store › your profile picture › Payments &amp; subscriptions › Subscriptions</strong>.</p>
 
-    <h2>Restoring a purchase on a new iPhone</h2>
+    <h2>Restoring a purchase on a new phone</h2>
+    <h3>iPhone</h3>
     <p>Sign in with the same Apple Account, open SpotterLA's settings menu, and tap <strong>Restore Purchases</strong>.</p>
+    <h3>Android</h3>
+    <p>Sign in with the same Google account in the Play Store, open SpotterLA's settings menu, and tap <strong>Restore Purchases</strong>.</p>
 
     <h2>Refunds</h2>
+    <h3>iPhone</h3>
     <p>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+    <h3>Android</h3>
+    <p>Refunds are handled by Google Play. Open your <a href="https://play.google.com/store/account/orderhistory">Google Play order history</a>, find SpotterLA, and choose <strong>Request a refund</strong>.</p>
 
-    <footer>
-        <p>Always obey posted speed limits. Camera data may be out of date. Not affiliated with any government agency.</p>
-        <p>© 2026 Joseph Khan</p>
-        <a href="/">Home</a>
-        <a href="/privacy">Privacy Policy</a>
-    </footer>
 </main>
+
+<footer class="site-footer">
+    <p>Always obey posted speed limits. Camera data may be out of date. Not affiliated with any government agency.</p>
+    <p>
+        <a href="/">Home</a>
+        <a href="/help">Help</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy Policy</a>
+        <span>© 2026 Joseph Khan</span>
+    </p>
+</footer>
+<script src="/scripts/nav.js?v=1" defer></script>
 </body>
 </html>

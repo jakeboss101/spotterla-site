@@ -2,15 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="theme-color" content="#0b0b0d">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Privacy Policy · SpotterLA</title>
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/style.css?v=3">
+    <link rel="stylesheet" href="/style.css?v=91">
 </head>
-<body>
-<main>
-    <header><a href="/">SpotterLA</a></header>
+<body class="landing">
+
+<nav class="nav">
+    <a class="brand" href="/"><img src="/images/icon.png" alt="" width="44" height="44"><span>Spotter<span class="brand-la">LA</span></span></a>
+    <div class="nav-links">
+        <a href="/#camera-map">Camera map</a>
+        <a href="/help">Help</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+    </div>
+    <details class="nav-menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+        <nav onclick="this.parentNode.open = false">
+            <a href="/#camera-map">Camera map</a>
+            <a href="/help">Help</a>
+            <a href="/support">Support</a>
+            <a href="/privacy">Privacy</a>
+        </nav>
+    </details>
+</nav>
+
+<main class="help-body">
 
     <h1>Privacy Policy</h1>
     <p class="muted">Effective November 15, 2026</p>
@@ -32,12 +52,18 @@
     <h2>Contact</h2>
     <p>Email <a href="mailto:support@spotterla.com">support@spotterla.com</a>.</p>
 
-    <footer>
-        <p>Always obey posted speed limits. Camera data may be out of date. Not affiliated with any government agency.</p>
-        <p>© 2026 Joseph Khan</p>
-        <a href="/">Home</a>
-        <a href="/support">Support</a>
-    </footer>
 </main>
+
+<footer class="site-footer">
+    <p>Always obey posted speed limits. Camera data may be out of date. Not affiliated with any government agency.</p>
+    <p>
+        <a href="/">Home</a>
+        <a href="/help">Help</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy Policy</a>
+        <span>© 2026 Joseph Khan</span>
+    </p>
+</footer>
+<script src="/scripts/nav.js?v=1" defer></script>
 </body>
 </html>
